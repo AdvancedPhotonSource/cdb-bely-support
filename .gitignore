@@ -1,0 +1,12 @@
+# Install outputs created when the bin/ scripts run in place.
+/src/
+/build/
+/java/
+/payara/
+/ant/
+/netbeans/
+# Legacy Python/MySQL builders and clean_all.sh.
+/python/
+/mysql/
+/anaconda/
+/glassfish/
