@@ -38,7 +38,7 @@ JAVA_VERSION=25.0.5.1+2 JAVA_FEATURE_VERSION=25 make support
 ```sh
 # Add to an application repo
 git submodule add https://github.com/AdvancedPhotonSource/cdb-bely-support.git support
-git -C support checkout v1.0.0
+git -C support checkout v2026.12.0
 
 # Clone an application with the submodule
 git clone --recurse-submodules <app-repo-url>
