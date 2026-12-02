@@ -6,7 +6,7 @@
 
 # Need to update pypi Download URL manually upon version update
 SQL_ALCHEMY_VERSION=0.9.8
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
 currentDir=`pwd`
 cd `dirname $0`/.. && topDir=`pwd`
@@ -14,7 +14,7 @@ cd `dirname $0`/.. && topDir=`pwd`
 srcDir=$topDir/src
 buildDir=$topDir/build
 sqlAlchemyBuildDir=$buildDir/SQLAlchemy-$SQL_ALCHEMY_VERSION
-pythonInstallDir=$topDir/python/$CDB_HOST_ARCH
+pythonInstallDir=$topDir/python/$CDB_BELY_SUPPORT_HOST_ARCH
 sqlAlchemyInstallFileName=SQLAlchemy-$SQL_ALCHEMY_VERSION.tar.gz
 
 PERM_DOWNLOAD_URL=https://pypi.python.org/packages/e2/21/34dd095ddd2d5a6b04d0d990e2a31a70400db6a3da2f045fc672d5943f0a/SQLAlchemy-0.9.8.tar.gz

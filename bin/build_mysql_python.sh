@@ -6,7 +6,7 @@
 
 # Need to update pypi Download URL manually upon version update
 MYSQL_PYTHON_VERSION=1.2.5
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
 currentDir=`pwd`
 cd `dirname $0`/.. && topDir=`pwd`
@@ -14,7 +14,7 @@ cd `dirname $0`/.. && topDir=`pwd`
 srcDir=$topDir/src
 buildDir=$topDir/build
 mysqlPythonBuildDir=$buildDir/MySQL-python-$MYSQL_PYTHON_VERSION
-pythonInstallDir=$topDir/python/$CDB_HOST_ARCH
+pythonInstallDir=$topDir/python/$CDB_BELY_SUPPORT_HOST_ARCH
 pythonMysqlInstallFilename=MySQL-python-$MYSQL_PYTHON_VERSION.zip
 
 PERM_DOWNLOAD_URL=https://pypi.python.org/packages/a5/e9/51b544da85a36a68debe7a7091f068d802fc515a3a202652828c73453cad/MySQL-python-1.2.5.zip

@@ -4,8 +4,8 @@
 # See LICENSE file.
 
 
-currentDir=`pwd`
-cd `dirname $0`/.. && topDir=`pwd`
+cd "$(dirname "$0")/.." || exit 1
+topDir=$(pwd)
 binDir=$topDir/bin
 
 $binDir/install_java_packages.sh || exit 1

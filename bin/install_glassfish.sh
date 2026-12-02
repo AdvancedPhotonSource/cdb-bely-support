@@ -5,28 +5,28 @@
 
 # Usage install_glassfish.sh [Install_DIR] [CONFIGURE 0/1]
 
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
-CDB_HOSTNAME=`hostname -f`
-PAYARA_DN_NAME="CN=${CDB_HOSTNAME}"
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOSTNAME=$(hostname -f)
+PAYARA_DN_NAME="CN=${CDB_BELY_SUPPORT_HOSTNAME}"
 
-currentDir=`pwd`
-cd `dirname $0`/.. && topDir=`pwd`
-. $topDir/bin/versions.sh
+cd "$(dirname "$0")/.." || exit 1
+topDir=$(pwd)
+# shellcheck source=bin/versions.sh
+. "$topDir/bin/versions.sh"
 
 PAYARA_ZIP_FILE=payara-$PAYARA_VERSION.zip
 PAYARA_DOWNLOAD_URL=https://repo1.maven.org/maven2/fish/payara/distributions/payara/$PAYARA_VERSION/$PAYARA_ZIP_FILE
 
 srcDir=$topDir/src
 buildDir=$topDir/build
-binDir=$topDir/bin
-javaInstallDir=$topDir/java/$CDB_HOST_ARCH
-if [ ! -z $1 ]; then
+javaInstallDir=$topDir/java/$CDB_BELY_SUPPORT_HOST_ARCH
+if [ -n "$1" ]; then
     payaraInstallDir=$1
-else 
-    payaraInstallDir=$topDir/payara/$CDB_HOST_ARCH
+else
+    payaraInstallDir=$topDir/payara/$CDB_BELY_SUPPORT_HOST_ARCH
 fi
 
-if [ ! -z $2 ]; then
+if [ -n "$2" ]; then
     skipConfig=$2
 else
     skipConfig=0
@@ -38,7 +38,7 @@ KEYTOOL_CMD=$AS_JAVA/bin/keytool
 
 # get glassfish
 mkdir -p $srcDir
-cd $srcDir
+cd $srcDir || exit 1
 if [ ! -f $PAYARA_ZIP_FILE ]; then
     echo "Retrieving $PAYARA_DOWNLOAD_URL"
     curl -f -L -O $PAYARA_DOWNLOAD_URL || { rm -f $PAYARA_ZIP_FILE; exit 1; }
@@ -50,25 +50,25 @@ if [ ! -f $PAYARA_ZIP_FILE ]; then
 fi
 
 mkdir -p $buildDir
-cd $buildDir
+cd $buildDir || exit 1
 
 echo "Unpacking $PAYARA_ZIP_FILE"
-mkdir -p `dirname $payaraInstallDir`
-cd `dirname $payaraInstallDir`
-rm -rf `basename $payaraInstallDir`
+mkdir -p "$(dirname "$payaraInstallDir")"
+cd "$(dirname "$payaraInstallDir")" || exit 1
+rm -rf "$(basename "$payaraInstallDir")"
 unzip -q $srcDir/$PAYARA_ZIP_FILE
-mv payara* `basename $payaraInstallDir`
+mv payara* "$(basename "$payaraInstallDir")"
 
 if [ $skipConfig -ne 0 ]; then
     exit 0
 fi
 
-# Set by setup.sh; all CDB asadmin calls authenticate with this file.
-if [ -z "$CDB_GLASSFISH_ADMIN_PASSWORD_FILE" ]; then
-    echo "CDB_GLASSFISH_ADMIN_PASSWORD_FILE is not set; source setup.sh first."
+# Set by the application's setup script; all of its asadmin calls authenticate with this file.
+if [ -z "$CDB_BELY_SUPPORT_GLASSFISH_ADMIN_PASSWORD_FILE" ]; then
+    echo "CDB_BELY_SUPPORT_GLASSFISH_ADMIN_PASSWORD_FILE is not set; it is set by the application's setup script (source setup.sh first)."
     exit 1
 fi
-adminPasswordFile=$CDB_GLASSFISH_ADMIN_PASSWORD_FILE
+adminPasswordFile=$CDB_BELY_SUPPORT_GLASSFISH_ADMIN_PASSWORD_FILE
 ASADMIN_AUTH_CMD="$ASADMIN_CMD --user admin --passwordfile $adminPasswordFile"
 
 # configure directory permissions for app deployment
@@ -86,7 +86,7 @@ CACERTS_FILE=cacerts.p12
 
 # Read passwords up front
 echo
-sttyOrig=`stty -g`
+sttyOrig=$(stty -g)
 stty -echo
 read -p "Enter payara master password: " MASTER_PASSWORD
 echo
@@ -96,13 +96,13 @@ echo
 
 # Write the admin password file; umask keeps it private from creation.
 echo "Writing admin password file $adminPasswordFile"
-mkdir -p `dirname $adminPasswordFile` || exit 1
+mkdir -p "$(dirname "$adminPasswordFile")" || exit 1
 (umask 077 && printf "AS_ADMIN_PASSWORD=%s\n" "$ADMIN_PASSWORD" > $adminPasswordFile) || exit 1
 chmod 600 $adminPasswordFile
 
 # Payara 6+ ships only domain1, so the production domain is created here.
 # Master password change uses a throwaway file, not the persistent admin one.
-passwordFile=`mktemp /tmp/$(basename $0).XXXXXX`
+passwordFile=$(mktemp "/tmp/$(basename "$0").XXXXXX")
 chmod 600 $passwordFile
 cleanup() {
     status=$?
@@ -148,7 +148,7 @@ $ASADMIN_CMD stop-domain $PAYARA_DOMAIN_NAME
 # inspect keystore
 echo
 echo "Inspecting keystore"
-cd $payaraInstallDir/glassfish/domains/$PAYARA_DOMAIN_NAME/config/
+cd $payaraInstallDir/glassfish/domains/$PAYARA_DOMAIN_NAME/config/ || exit 1
 $KEYTOOL_CMD -list -keystore $KEYSTORE_FILE -storepass $MASTER_PASSWORD
 
 # update keystore

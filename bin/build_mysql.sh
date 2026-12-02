@@ -6,7 +6,7 @@
 
 MYSQL_VERSION=5.6.37
 MYSQL_TGZ_FILE=mysql-$MYSQL_VERSION.tar.gz
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
 currentDir=`pwd`
 cd `dirname $0`/.. && topDir=`pwd`
@@ -14,7 +14,7 @@ cd `dirname $0`/.. && topDir=`pwd`
 srcDir=$topDir/src
 buildDir=$topDir/build
 mysqlBuildDir=$buildDir/mysql-$MYSQL_VERSION
-mysqlInstallDir=$topDir/mysql/$CDB_HOST_ARCH
+mysqlInstallDir=$topDir/mysql/$CDB_BELY_SUPPORT_HOST_ARCH
 
 DOWNLOAD_URL=https://dev.mysql.com/get/Downloads/MySQL-5.6/$MYSQL_TGZ_FILE
 
