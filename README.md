@@ -49,18 +49,40 @@ git submodule update --init
 
 ## How applications use it
 
-The application doesn't run the scripts in place. Its install script (e.g. CDB's
-`sbin/cdb_install_support.sh`) copies this tree into a per-host directory such as
-`$CDB_INSTALL_DIR/support-<hostname>/` and runs `bin/clean_all.sh` and `bin/install_minimal.sh`
-there. Copy without the submodule's `.git` file so the per-host directory isn't mistaken for a
-git worktree:
+The application doesn't run the scripts in place. Its install script (CDB
+`sbin/cdb_install_support.sh`, BELY `sbin/bely_install_support.sh`) copies this tree into a
+per-host directory such as `<install-dir>/support-<hostname>/` and runs `bin/clean_all.sh` and
+`bin/install_minimal.sh` there. Copy without the submodule's `.git` file so the per-host
+directory isn't mistaken for a git worktree:
 
 ```sh
 tar -C support --exclude=.git -cf - . | tar -C "$SUPPORT_DIR" -xf -
 ```
 
-`install_glassfish.sh` reads the admin password file path from
-`CDB_GLASSFISH_ADMIN_PASSWORD_FILE`, which the application's setup script sets.
+### Environment
+
+Variables read by the installers use the `CDB_BELY_SUPPORT_` prefix and are set by the
+application's setup script:
+
+| Variable | Used by | Purpose |
+|---|---|---|
+| `CDB_BELY_SUPPORT_GLASSFISH_ADMIN_PASSWORD_FILE` | `install_glassfish.sh` (required) | Path of the Payara admin password file (`AS_ADMIN_PASSWORD=...`, mode 600). Written by the installer; the app's `asadmin` calls authenticate with it. |
+
+Versions in `versions.sh` can also be overridden from the environment (see above).
+
+### Sharing one support directory
+
+CDB and BELY can share one support directory, host and Payara `production` domain; they deploy
+under different context roots on the same ports. Point both applications at the same support
+directory and the same `CDB_BELY_SUPPORT_GLASSFISH_ADMIN_PASSWORD_FILE`. Running `make support`
+from either application rebuilds the shared domain, so both applications must be redeployed and
+reconfigured afterwards.
+
+## CI
+
+`.github/workflows/shellcheck.yml` runs shellcheck on `bin/*.sh` (warnings fail for current
+installers, errors only for legacy ones) and an install smoke test on Linux x86_64 (JDK, Ant,
+Payara unpacked; domain config skipped). macOS aarch64 is checked by hand.
 
 ## License
 

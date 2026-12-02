@@ -6,7 +6,7 @@
 
 # Need to update pypi Download URL manually upon version update
 CHERRY_PY_VERSION=8.1.2
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
 currentDir=`pwd`
 cd `dirname $0`/.. && topDir=`pwd`
@@ -14,7 +14,7 @@ cd `dirname $0`/.. && topDir=`pwd`
 srcDir=$topDir/src
 buildDir=$topDir/build
 cherryPyBuildDir=$buildDir/CherryPy-$CHERRY_PY_VERSION
-pythonInstallDir=$topDir/python/$CDB_HOST_ARCH
+pythonInstallDir=$topDir/python/$CDB_BELY_SUPPORT_HOST_ARCH
 cherryPyInstallFileName=CherryPy-$CHERRY_PY_VERSION.tar.gz
 
 

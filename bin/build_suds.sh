@@ -6,7 +6,7 @@
 
 # Need to update pypi Download URL manually upon version update
 SUDS_VERSION=0.4
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
 currentDir=`pwd`
 cd `dirname $0`/.. && topDir=`pwd`
@@ -14,7 +14,7 @@ cd `dirname $0`/.. && topDir=`pwd`
 srcDir=$topDir/src
 buildDir=$topDir/build
 sudsBuildDir=$buildDir/suds-$SUDS_VERSION
-pythonInstallDir=$topDir/python/$CDB_HOST_ARCH
+pythonInstallDir=$topDir/python/$CDB_BELY_SUPPORT_HOST_ARCH
 sudsInstallFileName=suds-$SUDS_VERSION.tar.gz
 
 PERM_DOWNLOAD_URL=https://pypi.python.org/packages/bc/d6/960acce47ee6f096345fe5a7d9be7708135fd1d0713571836f073efc7393/suds-0.4.tar.gz

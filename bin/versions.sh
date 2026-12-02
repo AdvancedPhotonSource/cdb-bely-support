@@ -3,6 +3,9 @@
 # Copyright (c) UChicago Argonne, LLC. All rights reserved.
 # See LICENSE file.
 
+# Sourced by the installers, which use these values.
+# shellcheck disable=SC2034
+
 # Single source of runtime versions for the support installers.
 # Any value can be overridden from the environment, e.g. PAYARA_VERSION=7.2026.12 make support
 

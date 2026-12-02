@@ -3,24 +3,25 @@
 # Copyright (c) UChicago Argonne, LLC. All rights reserved.
 # See LICENSE file.
 
-# Installs Eclipse Temurin JDK into java/$CDB_HOST_ARCH (version set in versions.sh).
+# Installs Eclipse Temurin JDK into java/$CDB_BELY_SUPPORT_HOST_ARCH (version set in versions.sh).
 
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
-currentDir=`pwd`
-cd `dirname $0`/.. && topDir=`pwd`
-. $topDir/bin/versions.sh
+cd "$(dirname "$0")/.." || exit 1
+topDir=$(pwd)
+# shellcheck source=bin/versions.sh
+. "$topDir/bin/versions.sh"
 
 srcDir=$topDir/src
 buildDir=$topDir/build
-javaInstallDir=$topDir/java/$CDB_HOST_ARCH
+javaInstallDir=$topDir/java/$CDB_BELY_SUPPORT_HOST_ARCH
 
-case $CDB_HOST_ARCH in
+case $CDB_BELY_SUPPORT_HOST_ARCH in
     linux-x86_64)  temurinOs=linux; temurinArch=x64 ;;
     linux-aarch64) temurinOs=linux; temurinArch=aarch64 ;;
     darwin-arm64)  temurinOs=mac;   temurinArch=aarch64 ;;
     darwin-x86_64) temurinOs=mac;   temurinArch=x64 ;;
-    *) echo "Error: unsupported host architecture $CDB_HOST_ARCH"; exit 1 ;;
+    *) echo "Error: unsupported host architecture $CDB_BELY_SUPPORT_HOST_ARCH"; exit 1 ;;
 esac
 
 # e.g. 25.0.5.1+2 -> tag jdk-25.0.5.1%2B2, file suffix 25.0.5.1_2
@@ -36,7 +37,7 @@ else
 fi
 
 mkdir -p $srcDir
-cd $srcDir
+cd $srcDir || exit 1
 if [ ! -f $javaFileName ]; then
     echo "Retrieving $DOWNLOAD_URL"
     curl -f -L -o $javaFileName $DOWNLOAD_URL || { rm -f $javaFileName; exit 1; }
@@ -54,7 +55,7 @@ if [ -f $javaFileName.sha256.txt ]; then
 fi
 
 mkdir -p $buildDir
-cd $buildDir
+cd $buildDir || exit 1
 rm -rf jdk-*
 
 echo "Installing JDK $JAVA_VERSION ($temurinOs/$temurinArch)"
@@ -65,13 +66,14 @@ if [ -e $javaInstallDir ]; then
     echo "Error: could not remove $javaInstallDir; stop processes using it (e.g. Payara) and re-run."
     exit 1
 fi
-mkdir -p `dirname $javaInstallDir`
-# macOS tarballs nest the JDK under Contents/Home; flatten so java/$CDB_HOST_ARCH/bin works everywhere.
-if [ -d jdk-*/Contents/Home ]; then
-    mv jdk-*/Contents/Home $javaInstallDir
+mkdir -p "$(dirname "$javaInstallDir")"
+# macOS tarballs nest the JDK under Contents/Home; flatten so java/$CDB_BELY_SUPPORT_HOST_ARCH/bin works everywhere.
+jdkDirs=(jdk-*)
+if [ -d "${jdkDirs[0]}/Contents/Home" ]; then
+    mv "${jdkDirs[0]}/Contents/Home" $javaInstallDir
     rm -rf jdk-*
 else
-    mv jdk-* $javaInstallDir
+    mv "${jdkDirs[0]}" $javaInstallDir
 fi
 
 $javaInstallDir/bin/java -version || exit 1

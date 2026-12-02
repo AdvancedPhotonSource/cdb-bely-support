@@ -4,9 +4,8 @@
 # See LICENSE file.
 
 
-currentDir=`pwd`
-cd `dirname $0`/.. && topDir=`pwd`
-binDir=$topDir/bin
+cd "$(dirname "$0")/.." || exit 1
+topDir=$(pwd)
 
 rm -rf $topDir/java
 rm -rf $topDir/ant

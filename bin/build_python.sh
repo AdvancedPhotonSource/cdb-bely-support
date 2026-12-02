@@ -5,7 +5,7 @@
 
 
 PYTHON_VERSION=2.7.16
-CDB_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
+CDB_BELY_SUPPORT_HOST_ARCH=$(uname -sm | tr -s '[:upper:][:blank:]' '[:lower:][\-]')
 
 currentDir=`pwd`
 cd `dirname $0`/.. && topDir=`pwd`
@@ -13,7 +13,7 @@ cd `dirname $0`/.. && topDir=`pwd`
 srcDir=$topDir/src
 buildDir=$topDir/build
 pythonBuildDir=$buildDir/Python-$PYTHON_VERSION
-pythonInstallDir=$topDir/python/$CDB_HOST_ARCH
+pythonInstallDir=$topDir/python/$CDB_BELY_SUPPORT_HOST_ARCH
 pythonInstallFileName=Python-$PYTHON_VERSION.tgz
 
 DOWNLOAD_URL=https://www.python.org/ftp/python/$PYTHON_VERSION/$pythonInstallFileName
